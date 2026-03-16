@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 9 Physics — Waves Pre-topic Check-in</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-dark: #085041;
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --red: #E24B4A;
+    --red-light: #FCEBEB;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --blue-dark: #0C447C;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --text-hint: #9ca3af;
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --border-med: rgba(0,0,0,0.18);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem 4rem; }
+  .container { width: 100%; max-width: 600px; }
+  .header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 0.5px solid var(--border); }
+  .school-tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--text-hint); text-transform: uppercase; margin-bottom: 0.5rem; }
+  h1 { font-size: 24px; font-weight: 600; color: var(--text); line-height: 1.2; margin-bottom: 0.4rem; }
+  .subtitle { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+  .chip { background: var(--surface); border: 0.5px solid var(--border-med); border-radius: 99px; padding: 4px 12px; font-size: 12px; color: var(--text-muted); }
+  .card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-hint); text-transform: uppercase; letter-spacing: 0.06em; }
+  .progress-track { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 99px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .topic-badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; background: var(--blue-light); color: var(--blue-dark); border-radius: 99px; margin-bottom: 1rem; font-family: 'DM Mono', monospace; letter-spacing: 0.03em; }
+  .q-text { font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--text); margin-bottom: 1.25rem; }
+  .opt-btn { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--surface); border: 0.5px solid var(--border-med); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text); cursor: pointer; margin-bottom: 8px; transition: background 0.12s, border-color 0.12s, transform 0.1s; }
+  .opt-btn:hover:not(.selected) { background: var(--bg); transform: translateX(2px); }
+  .opt-letter { width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 0.5px solid var(--border-med); display: flex; align-items: center; justify-content: center; font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 500; color: var(--text-muted); flex-shrink: 0; transition: background 0.12s, color 0.12s; }
+  .opt-btn.selected { background: var(--blue-light); border-color: var(--blue); border-width: 1.5px; }
+  .opt-btn.selected .opt-letter { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .conf-section { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 0.5px solid var(--border); }
+  .conf-label { font-size: 13px; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .conf-row { display: flex; gap: 8px; }
+  .conf-btn { flex: 1; padding: 10px 8px; border: 0.5px solid var(--border-med); border-radius: var(--radius-sm); background: var(--surface); font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--text-muted); cursor: pointer; text-align: center; transition: background 0.12s; line-height: 1.3; }
+  .conf-btn .conf-icon { display: block; font-size: 18px; margin-bottom: 3px; }
+  .conf-btn:hover:not([class*="sel-"]) { background: var(--bg); }
+  .conf-btn.sel-0 { background: var(--red-light); border-color: var(--red); color: #791F1F; }
+  .conf-btn.sel-1 { background: var(--amber-light); border-color: var(--amber); color: #412402; }
+  .conf-btn.sel-2 { background: var(--green-light); border-color: var(--green); color: var(--green-dark); }
+  .nav-row { display: flex; gap: 10px; margin-top: 1.25rem; }
+  .btn { flex: 1; padding: 12px; border: 0.5px solid var(--border-med); border-radius: var(--radius-sm); background: var(--surface); font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 500; color: var(--text); cursor: pointer; transition: background 0.12s, transform 0.1s; }
+  .btn:hover { background: var(--bg); }
+  .btn:active { transform: scale(0.98); }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+  .btn.primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .name-input { width: 100%; padding: 12px 14px; border: 0.5px solid var(--border-med); border-radius: var(--radius-sm); font-size: 15px; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--surface); margin-bottom: 1rem; outline: none; transition: border-color 0.15s; }
+  .name-input:focus { border-color: var(--blue); border-width: 1.5px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  .stat-card { background: var(--bg); border-radius: var(--radius-sm); padding: 1rem; text-align: center; }
+  .stat-label { font-size: 11px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-hint); margin-bottom: 6px; }
+  .stat-val { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1; }
+  .insight-box { background: var(--blue-light); border-left: 3px solid var(--blue); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1rem 1.25rem; margin-bottom: 1.25rem; font-size: 14px; color: var(--blue-dark); line-height: 1.6; }
+  .results-heading { font-size: 12px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-hint); margin-bottom: 0.75rem; }
+  .result-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+  .result-row:last-child { border-bottom: none; }
+  .conf-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-0 { background: var(--red); }
+  .dot-1 { background: var(--amber); }
+  .dot-2 { background: var(--green); }
+  .topic-mini { font-size: 11px; padding: 2px 8px; background: var(--bg); border-radius: 99px; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+  .result-q { flex: 1; color: var(--text-muted); }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; }
+  .badge.correct { background: #EAF3DE; color: #27500A; }
+  .badge.wrong { background: var(--red-light); color: #791F1F; }
+  .badge.skip { background: var(--bg); color: var(--text-hint); }
+  .submit-status { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 10px; }
+  .submit-status.sending { background: var(--amber-light); color: #412402; }
+  .submit-status.sent { background: var(--green-light); color: var(--green-dark); }
+  .submit-status.error { background: var(--red-light); color: #791F1F; }
+  .legend-row { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); margin-bottom: 1rem; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .screen.active { animation: fadeUp 0.25s ease; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <p class="school-tag">GCSE Physics · Year 9</p>
+    <h1>Pre-topic check-in</h1>
+    <p class="subtitle">Before we start this unit, answer honestly — there are no right or wrong answers yet. This helps your teacher plan lessons around what you already know.</p>
+    <div class="chip-row">
+      <span class="chip">Types of waves</span>
+      <span class="chip">Frequency &amp; amplitude</span>
+      <span class="chip">Wave speed</span>
+      <span class="chip">EM spectrum</span>
+      <span class="chip">Reflection</span>
+      <span class="chip">Refraction</span>
+    </div>
+  </div>
+
+  <div id="screen-intro" class="screen active">
+    <div class="card">
+      <label class="conf-label" style="display:block; font-size:15px; font-weight:500; color:var(--text); margin-bottom:1rem;" for="sname">What is your first name?</label>
+      <input class="name-input" id="sname" type="text" placeholder="Enter your first name..." autocomplete="off" />
+      <button class="btn primary" onclick="startQuiz()">Start check-in →</button>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label" id="q-counter">Question 1 of 12</span>
+        <span class="progress-label" id="q-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <span class="topic-badge" id="q-topic"></span>
+      <p class="q-text" id="q-text"></p>
+      <div id="q-opts"></div>
+      <div class="conf-section" id="conf-section" style="display:none;">
+        <p class="conf-label">How confident are you in your answer?</p>
+        <div class="conf-row" id="conf-btns"></div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn" style="flex:0.4;" onclick="skipQ()">Skip</button>
+      <button class="btn primary" id="next-btn" onclick="nextQ()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <div id="screen-results" class="screen">
+    <div class="card">
+      <h1 style="font-size:20px; margin-bottom:0.25rem;" id="res-title"></h1>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:1.25rem;">Here's how you got on.</p>
+      <div class="summary-grid">
+        <div class="stat-card"><div class="stat-label">Correct</div><div class="stat-val" id="s-correct" style="color:var(--blue);"></div></div>
+        <div class="stat-card"><div class="stat-label">Score</div><div class="stat-val" id="s-score"></div></div>
+        <div class="stat-card"><div class="stat-label">Confidence</div><div class="stat-val" id="s-conf" style="font-size:18px;"></div></div>
+      </div>
+      <div class="insight-box" id="insight-box"></div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>Not sure</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span>Fairly sure</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Very sure</span>
+      </div>
+      <p class="results-heading">Question breakdown</p>
+      <div id="results-list"></div>
+    </div>
+    <div id="submit-status" class="submit-status sending" style="display:none;"></div>
+    <button class="btn" style="width:100%; margin-top:8px;" onclick="resetQuiz()">Start again</button>
+  </div>
+
+</div>
+<script>
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxdf6R2xs3c-2bUi1sBeKWjMnKxooqe8kajaQsc23Ani7toXvx5RaSnj6VfZjq9zcGmgQ/exec';
+
+const questions = [
+  { topic: "Types of waves", text: "In a transverse wave, particles vibrate...", opts: ["In the same direction as the wave travels", "At right angles to the direction the wave travels", "In circles around the wave direction", "Randomly in all directions"], correct: 1 },
+  { topic: "Types of waves", text: "Which of the following is an example of a longitudinal wave?", opts: ["Light from the sun", "A ripple on water", "Sound travelling through air", "A wave on a string"], correct: 2 },
+  { topic: "Types of waves", text: "Which of the following is an electromagnetic wave?", opts: ["Sound", "Seismic P-wave", "Light", "Water waves"], correct: 2 },
+  { topic: "Frequency & amplitude", text: "What does the amplitude of a wave represent?", opts: ["The distance between two peaks", "The number of waves per second", "The maximum displacement from rest position", "The speed of the wave"], correct: 2 },
+  { topic: "Frequency & amplitude", text: "If a sound wave has a higher frequency, how does it sound?", opts: ["Louder", "Quieter", "Higher pitched", "Lower pitched"], correct: 2 },
+  { topic: "Frequency & amplitude", text: "Wavelength is measured as the distance between...", opts: ["A peak and the next trough", "Two consecutive peaks (or two consecutive troughs)", "The start and end of a wave", "The top and bottom of a wave"], correct: 1 },
+  { topic: "Wave speed", text: "Which equation correctly links wave speed, frequency and wavelength?", opts: ["Speed = Frequency + Wavelength", "Speed = Frequency ÷ Wavelength", "Speed = Frequency × Wavelength", "Speed = Wavelength ÷ Frequency"], correct: 2 },
+  { topic: "Wave speed", text: "A wave has a frequency of 5 Hz and a wavelength of 2 m. What is its speed?", opts: ["2.5 m/s", "7 m/s", "10 m/s", "0.4 m/s"], correct: 2 },
+  { topic: "EM spectrum", text: "Which type of electromagnetic radiation has the highest frequency?", opts: ["Radio waves", "Visible light", "Infrared", "Gamma rays"], correct: 3 },
+  { topic: "EM spectrum", text: "All electromagnetic waves travel at the same speed in a vacuum. What is this speed?", opts: ["340 m/s", "3,000 m/s", "300,000,000 m/s", "3,000,000,000 m/s"], correct: 2 },
+  { topic: "Reflection", text: "The angle of incidence is always measured from...", opts: ["The mirror surface", "The normal line", "The reflected ray", "The horizontal"], correct: 1 },
+  { topic: "Refraction", text: "When light travels from air into glass, it slows down. Which way does the ray bend?", opts: ["Away from the normal", "Towards the normal", "It does not bend", "It reflects back"], correct: 1 }
+];
+
+const confLabels = [{ label: "Not sure", icon: "🤔" }, { label: "Fairly sure", icon: "🙂" }, { label: "Very sure", icon: "😎" }];
+const confText = ["Not sure", "Fairly sure", "Very sure"];
+const letters = ['A','B','C','D'];
+let current = 0, answers = [], confidences = [], studentName = '', selectedOpt = null, selectedConf = null;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz() {
+  studentName = document.getElementById('sname').value.trim() || 'Student';
+  current = 0; answers = []; confidences = [];
+  showScreen('screen-quiz');
+  showQ();
+}
+
+function showQ() {
+  const q = questions[current];
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('q-pct').textContent = pct + '%';
+  document.getElementById('q-counter').textContent = 'Question ' + (current + 1) + ' of ' + questions.length;
+  document.getElementById('q-topic').textContent = q.topic;
+  document.getElementById('q-text').textContent = q.text;
+  selectedOpt = null; selectedConf = null;
+  document.getElementById('next-btn').disabled = true;
+  const optsDiv = document.getElementById('q-opts');
+  optsDiv.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.innerHTML = '<span class="opt-letter">' + letters[i] + '</span>' + o;
+    b.onclick = () => selectOpt(i, b);
+    optsDiv.appendChild(b);
+  });
+  document.getElementById('conf-section').style.display = 'none';
+  document.getElementById('conf-btns').innerHTML = '';
+}
+
+function selectOpt(i, btn) {
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedOpt = i;
+  document.getElementById('conf-section').style.display = 'block';
+  const cb = document.getElementById('conf-btns');
+  cb.innerHTML = '';
+  confLabels.forEach((cl, ci) => {
+    const b = document.createElement('button');
+    b.className = 'conf-btn';
+    b.innerHTML = '<span class="conf-icon">' + cl.icon + '</span>' + cl.label;
+    b.onclick = () => selectConf(ci, b);
+    cb.appendChild(b);
+  });
+}
+
+function selectConf(i, btn) {
+  document.querySelectorAll('.conf-btn').forEach(b => { b.className = 'conf-btn'; });
+  btn.classList.add('sel-' + i);
+  selectedConf = i;
+  document.getElementById('next-btn').disabled = false;
+}
+
+function nextQ() { answers.push(selectedOpt); confidences.push(selectedConf === null ? 1 : selectedConf); advance(); }
+function skipQ() { answers.push(null); confidences.push(1); advance(); }
+function advance() { current++; if (current >= questions.length) showResults(); else showQ(); }
+
+function showResults() {
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('q-pct').textContent = '100%';
+  showScreen('screen-results');
+
+  let correct = 0, totalConf = 0, confCount = 0;
+  answers.forEach((a, i) => {
+    if (a !== null && a === questions[i].correct) correct++;
+    if (a !== null) { totalConf += confidences[i]; confCount++; }
+  });
+  const score = Math.round((correct / questions.length) * 100);
+  const avgConf = confCount > 0 ? totalConf / confCount : 0;
+  const confLabel = avgConf < 0.8 ? '🤔 Low' : avgConf < 1.5 ? '🙂 Medium' : '😎 High';
+
+  document.getElementById('res-title').textContent = 'Done, ' + studentName + '!';
+  document.getElementById('s-correct').textContent = correct + '/' + questions.length;
+  document.getElementById('s-score').textContent = score + '%';
+  document.getElementById('s-conf').textContent = confLabel;
+
+  const topicMap = {};
+  answers.forEach((a, i) => {
+    const t = questions[i].topic;
+    if (!topicMap[t]) topicMap[t] = { correct: 0, total: 0 };
+    topicMap[t].total++;
+    if (a === questions[i].correct) topicMap[t].correct++;
+  });
+  let weakTopics = Object.entries(topicMap).filter(([,v]) => v.correct / v.total < 0.6).map(([k]) => k);
+  let strongTopics = Object.entries(topicMap).filter(([,v]) => v.correct / v.total >= 0.8).map(([k]) => k);
+  let insight = score >= 75 ? 'Great — you already have a solid foundation for this topic! '
+    : score >= 50 ? 'You have some prior knowledge here — there\'s more to build on. '
+    : 'This looks like mostly new content for you — that\'s completely fine, you\'ll build it all up in class. ';
+  if (weakTopics.length) insight += 'Areas to focus on: ' + weakTopics.join(', ') + '.';
+  if (strongTopics.length) insight += (weakTopics.length ? ' ' : '') + 'You seem confident with: ' + strongTopics.join(', ') + '.';
+  document.getElementById('insight-box').textContent = insight;
+
+  const list = document.getElementById('results-list');
+  list.innerHTML = '';
+  questions.forEach((q, i) => {
+    const a = answers[i];
+    const isCorrect = a !== null && a === q.correct;
+    const isSkip = a === null;
+    const row = document.createElement('div');
+    row.className = 'result-row';
+    row.innerHTML = '<div class="conf-dot dot-' + confidences[i] + '"></div><span class="topic-mini">' + q.topic + '</span><span class="result-q">' + q.text.substring(0, 55) + (q.text.length > 55 ? '…' : '') + '</span><span class="badge ' + (isSkip ? 'skip' : isCorrect ? 'correct' : 'wrong') + '">' + (isSkip ? 'Skipped' : isCorrect ? 'Correct' : 'Incorrect') + '</span>';
+    list.appendChild(row);
+  });
+
+  submitToSheet(correct, score, confLabel);
+}
+
+function submitToSheet(correct, score, confLabel) {
+  const statusEl = document.getElementById('submit-status');
+  statusEl.style.display = 'flex';
+  statusEl.className = 'submit-status sending';
+  statusEl.textContent = '⏳ Sending results to your teacher...';
+
+  const row = [new Date().toLocaleString('en-GB'), studentName, correct + '/' + questions.length, score + '%', confLabel];
+  questions.forEach((q, i) => {
+    const a = answers[i];
+    const isSkip = a === null;
+    row.push(q.topic, isSkip ? 'Skipped' : q.opts[a], isSkip ? 'Skipped' : a === q.correct ? 'Correct' : 'Incorrect', isSkip ? 'N/A' : confText[confidences[i]]);
+  });
+
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ row })
+  })
+  .then(() => {
+    statusEl.className = 'submit-status sent';
+    statusEl.textContent = '✓ Results sent to your teacher successfully!';
+  })
+  .catch(() => {
+    statusEl.className = 'submit-status error';
+    statusEl.textContent = '✗ Could not send results — please let your teacher know.';
+  });
+}
+
+function resetQuiz() {
+  current = 0; answers = []; confidences = [];
+  document.getElementById('sname').value = '';
+  showScreen('screen-intro');
+}
+</script>
+</body>
+</html>
